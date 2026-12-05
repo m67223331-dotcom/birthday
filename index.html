@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لإسراء ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div id="balloons" aria-hidden="true"></div>
+
+  <audio id="bgm" loop preload="auto" src="song.mp3"></audio>
+  <button id="musicBtn" class="music-btn" type="button" aria-label="إيقاف أو تشغيل الموسيقى" hidden>🎵</button>
+
+  <!-- 1) صفحة كلمة السر -->
+  <section id="lock" class="screen">
+    <div class="heart" aria-hidden="true">❤️</div>
+    <h1>الكلمة السر يا حبي ❤️</h1>
+    <form id="lockForm" class="lock-form" autocomplete="off">
+      <label class="sr-only" for="pass">الكلمة السر</label>
+      <input id="pass" type="text" inputmode="latin" placeholder="اكتبي الكلمة السر" autocapitalize="characters" spellcheck="false">
+      <button class="btn" type="submit">افتحي</button>
+    </form>
+    <p id="lockMsg" class="msg" role="alert"></p>
+  </section>
+
+  <!-- باقي الموقع: يظهر بعد كلمة السر -->
+  <main id="content" hidden>
+
+    <!-- 3) كروت الهدايا -->
+    <section id="gifts" class="block">
+      <h2>ستة كروت ليكي</h2>
+      <p class="note">اضغطي على كل كارت عشان يتفتح.</p>
+      <div id="cardsGrid" class="cards">
+        <!-- كارت 1 -->
+        <button class="card" type="button" aria-label="هدية رقم 1">
+          <div class="card-inner">
+            <div class="face front"><span class="bow">🎀</span><span class="tap">افتحيني</span></div>
+            <div class="face back">
+              <img class="pic" src="Esraa1.jpg" alt="">
+              <div class="txt"><p>في عيونك تفاصيل صغيرة، لكنها بالنسبة لقلبي حكاية كبيرة 🥹❤️</p></div>
+            </div>
+          </div>
+        </button>
+
+        <!-- كارت 2 -->
+        <button class="card" type="button" aria-label="هدية رقم 2">
+          <div class="card-inner">
+            <div class="face front"><span class="bow">🎀</span><span class="tap">افتحيني</span></div>
+            <div class="face back">
+              <img class="pic" src="Esraa2.jpg" alt="">
+              <div class="txt"><p>مش عارف إيه سر الصورة دي، بس كل ما أبص ليها بحس إني محظوظ بوجودك 🫶🏻💗</p></div>
+            </div>
+          </div>
+        </button>
+
+        <!-- كارت 3 -->
+        <button class="card" type="button" aria-label="هدية رقم 3">
+          <div class="card-inner">
+            <div class="face front"><span class="bow">🎀</span><span class="tap">افتحيني</span></div>
+            <div class="face back">
+              <img class="pic" src="Esraa3.jpg" alt="">
+              <div class="txt"><p>حتى من ورا كل الحواجز، قدرتِ توصلي لقلبي وتحتلي مكان فيه 🥺❤️</p></div>
+            </div>
+          </div>
+        </button>
+
+        <!-- كارت 4 -->
+        <button class="card" type="button" aria-label="هدية رقم 4">
+          <div class="card-inner">
+            <div class="face front"><span class="bow">🎀</span><span class="tap">افتحيني</span></div>
+            <div class="face back">
+              <img class="pic" src="Esraa4.jpg" alt="">
+              <div class="txt"><p>ضحكتك من الحاجات اللي أتمنى أشوفها كل يوم، لأنها بتخلي أبسط لحظاتي أجمل 💗✨</p></div>
+            </div>
+          </div>
+        </button>
+
+        <!-- كارت 5 -->
+        <button class="card" type="button" aria-label="هدية رقم 5">
+          <div class="card-inner">
+            <div class="face front"><span class="bow">🎀</span><span class="tap">افتحيني</span></div>
+            <div class="face back">
+              <img class="pic" src="Esraa5.jpg" alt="">
+              <div class="txt"><p>في صور بتعدي عادي، وفي صور بتفضل محفورة في القلب مهما عدى عليها وقت 🥹💕</p></div>
+            </div>
+          </div>
+        </button>
+
+        <!-- كارت 6 -->
+        <button class="card" type="button" aria-label="هدية رقم 6">
+          <div class="card-inner">
+            <div class="face front"><span class="bow">🎀</span><span class="tap">افتحيني</span></div>
+            <div class="face back">
+              <img class="pic" src="Esraa6.jpg" alt="">
+              <div class="txt"><p>ولو كان ليا أمنية أحتفظ بيها من كل أيامي، هتكون إنك تفضلي جزء من حكايتي للأبد 🫂❤️</p></div>
+            </div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 7) البحث عن الكنز -->
+    <section id="hunt" class="block">
+      <h2>الكنز</h2>
+      <p class="note">جاوبي على الألغاز واحد ورا التاني عشان توصلي للهدية.</p>
+      <div id="dots" class="dots" aria-hidden="true"></div>
+      <div id="stage" class="stage"></div>
+    </section>
+
+  </main>
+
+
+  <!-- الشاشة الأخيرة: تظهر بعد حل الألغاز -->
+  <section id="finale" class="finale" hidden>
+    <div id="petals" class="petals" aria-hidden="true"></div>
+
+    <div id="envWrap" class="env-wrap">
+      <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="افتحي الرسالة">
+        <span class="env-back"></span>
+        <span class="paper">
+          <span id="paperTitle" class="paper-title"></span>
+          <span id="paperBody" class="paper-body"></span>
+          <span id="paperSign" class="paper-sign"></span>
+        </span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="env-label">رسالة ليكي وحدك</span>
+        <span class="seal" aria-hidden="true">❤️</span>
+      </div>
+      <p id="envHint" class="env-hint">اضغطي على الظرف</p>
+    </div>
+
+    <button id="backBtn" class="back-link" type="button" hidden>رجوع للموقع</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
